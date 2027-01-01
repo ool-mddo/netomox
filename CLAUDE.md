@@ -43,6 +43,15 @@ gem の版の付け方と公開・リリースの手順は [docs/release.md](doc
 この手順を維持し、手順や `.github/workflows/packages.yaml` を変えるときは topolint にも同じ変更を入れる。
 開発ブランチの `version.rb` はプレリリース版 (`X.Y.Z.pre1`) にする。
 
+## topolint との契約テスト
+
+属性を追加・変更するときは、[topolint](https://github.com/ool-mddo/topolint) の YANG と契約テスト (`contract/`) も更新する。
+CI (`.github/workflows/contract.yaml`) が、topolint の契約テストをこのリポジトリの commit に対して実行する。
+
+1. netomox の開発ブランチに push する (契約テストは失敗する)。
+2. topolint の開発ブランチで YANG と契約テストを更新し、topolint の CI の netomox の `ref` を netomox の開発ブランチにする。
+3. `contract.yaml` の `ref` を topolint の開発ブランチにして、成功を確認する。
+
 ## ATTR_DEFS ext キーの制約
 
 Topology 層の `ATTR_DEFS` で定義する `ext:` の値は、実際のトポロジ JSON における **JSON キー名と完全一致** しなければならない。

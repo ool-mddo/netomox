@@ -25,3 +25,11 @@ netomox と topolint は、同じ workflow と手順で gem を作ってリリ�
 3. 確認できたら、`version.rb` を `X.Y.Z` にして Pull Request (`Release vX.Y.Z`) を `main` にマージする。マージで公開される。
 4. `main` の先頭にタグ `vX.Y.Z` を付け、GitHub のリリースを作る。
 5. 利用側の版の指定を `X.Y.Z` に更新する。
+
+## netomox で追加で行うこと
+
+- `.github/workflows/contract.yaml` (topolint の契約テスト) は、失敗しても gem の公開を止めない。
+  `main` にマージする前に、成功していることを確認する。
+- topolint の版を変えるときは、`contract.yaml` の topolint の `ref` も更新する。開発中は topolint の開発ブランチ、
+  topolint のリリース後はタグ (`vX.Y.Z`) にする。topolint の開発ブランチはマージ後に自動削除されるので、
+  topolint のリリース後、netomox の次の開発ブランチの最初に更新する。

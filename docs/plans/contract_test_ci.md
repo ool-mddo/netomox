@@ -1,6 +1,6 @@
 # Plan: CI に topolint の契約テストを追加する
 
-(状態: 承認済み (2027-01-01)。D1〜D3 はすべて推奨案)
+(状態: 承認済み (2027-01-01)。D1〜D3 はすべて推奨案。実施済み、8章)
 
 参照: topolint の [schema_followups](https://github.com/ool-mddo/topolint/blob/main/docs/todo/schema_followups.md) T1。
 
@@ -25,7 +25,7 @@ netomox の CI で topolint を checkout し、topolint の `contract/` を、�
 | topolint `main` の契約テスト × netomox `v0.16-dev` | 1 件失敗 (`bgp_spec.rb` のキーの一致) |
 | netomox のコピーの `MddoL3StaticRoute` にダミーのキーを追加 | 3 件失敗 |
 
-CI (コンテナ) 上での実行は未確認。
+この表の実行時点では CI 上での実行は未確認 (8章で確認)。
 
 ## 4. 変更内容
 
@@ -132,3 +132,10 @@ netomox は `ref: v0.2.0-dev` のままマージする。topolint の開発ブ�
 - netomox の CI で契約テストが成功する。
 - ダミーのキーの追加で失敗する。
 - 既存の test / lint / 公開の動作が変わらない。
+
+## 8. 実施結果 (2027-01-01)
+
+- `contract.yaml` を `v0.16-dev` に追加して push した (`0a79cd5`)。`contract` job と既存の test / lint は成功。
+- 一時ブランチ `contract-ci-check` でダミーのキーを追加して push し、`contract` job が 3 件失敗することを確認した。
+  gem の公開は起動していない。確認後にブランチを削除した。
+- 文書を更新した (4.3)。topolint の変更は `v0.2.0-dev`。
