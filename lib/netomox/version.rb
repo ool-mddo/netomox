@@ -2,5 +2,5 @@
 
 module Netomox
   # Netomox version
-  VERSION = '0.16.1.pre1'
+  VERSION = '0.16.1'
 end
