@@ -107,9 +107,8 @@ HA クラスタの情報を `pair` 単一オブジェクトで保持する。
 - `'fabric'`: HA クラスタのファブリックリンク。`fabric_options` を持つ
 - `'control'`: HA クラスタの制御リンク。`fabric_options` は出力しない
 
-**`fabric_options` の条件出力:**
-`role == 'fabric'` のときのみ `fabric_options` キーを `to_data` / `topo_data` に含める。
-`MddoL3FirewallAtypicalInterface#to_data` がこの制御を担う。
+**`fabric_options`:**
+`role == 'fabric'` のインタフェースだけが持つ。netomox は `pair` を解釈せず、そのまま出力する。
 
 ---
 
@@ -119,14 +118,14 @@ HA クラスタの情報を `pair` 単一オブジェクトで保持する。
 MddoL3NodeAttribute
   └── firewall: MddoL3Firewall                          (ext key: 'firewall', default: {})
         ├── node: String                                 (ext: 'node')
-        ├── pair: Hash (raw)                             (ext: 'pair')  ← MddoL3FirewallClusterPair 構造を raw Hash として保持
-        │     ├── primary: MddoL3FirewallClusterNode
-        │     │     └── atypical_interfaces: Array<MddoL3FirewallAtypicalInterface>  (ext: 'atypical_interfaces')
+        ├── pair: Hash (raw)                             (ext: 'pair')  ← raw Hash として保持 (以下は中身の構造)
+        │     ├── primary
+        │     │     └── atypical_interfaces: Array
         │     │           ├── name: String
         │     │           ├── role: String  ('fabric' | 'control')
-        │     │           └── fabric_options: MddoL3FirewallFabricOptions  (role='fabric' のみ出力)
+        │     │           └── fabric_options  (role='fabric' のみ)
         │     │                 └── member_interfaces: Array<String>
-        │     └── secondary: MddoL3FirewallClusterNode  (primary と同構造)
+        │     └── secondary  (primary と同構造)
         ├── zones: Array<MddoL3FirewallZone>             (ext: 'zones')
         │     └── name, interfaces                       (interfaces ext: 'interfaces')
         └── policies: Array<MddoL3FirewallPolicy>        (ext: 'policies')

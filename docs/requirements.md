@@ -56,7 +56,7 @@ netomox のデータコンテナがその情報を保持できることを要求
 | 要求 | Topology クラス | DSL クラス |
 |---|---|---|
 | R1 | `MddoL3NodeAttribute#flags` (既存) | 同左 |
-| R2 | `MddoL3FirewallClusterPair`, `MddoL3FirewallClusterNode`, `MddoL3FirewallAtypicalInterface`, `MddoL3FirewallFabricOptions` | 同左 (DSL キーワード: `node:`, `pair:`) |
+| R2 | `MddoL3Firewall#pair` (生の Hash。専用クラスは持たない) | 同左 (DSL キーワード: `node:`, `pair:`) |
 | R3 | `MddoL3FirewallZone` | `MddoL3FirewallZone` |
 | R4 | `MddoL3FirewallPolicy`, `MddoL3FirewallPolicyRule` | 同左 |
 | R2–R4 コンテナ | `MddoL3Firewall` | `MddoL3Firewall` |

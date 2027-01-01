@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'netomox/topology/attr_base'
-require 'netomox/topology/node_attr/mddo_l3_firewall_cluster_pair'
 require 'netomox/topology/node_attr/mddo_l3_firewall_zone'
 require 'netomox/topology/node_attr/mddo_l3_firewall_policy'
 

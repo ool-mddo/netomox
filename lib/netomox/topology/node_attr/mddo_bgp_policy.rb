@@ -42,15 +42,46 @@ module Netomox
     class MddoBgpPrefix < SubAttributeBase
       # @!attribute [rw] prefix
       #   @return [String]
-      attr_accessor :prefix
+      # @!attribute [rw] match_type (NOTICE: optional, nil if not exists)
+      #   @return [String, nil]
+      # @!attribute [rw] length (NOTICE: optional, nil if not exists)
+      #   @return [MddoBgpPolicyConditionRFLength, nil]
+      attr_accessor :prefix, :match_type, :length
 
       # Attribute defs
-      ATTR_DEFS = [{ int: :prefix, ext: 'prefix', default: '' }].freeze
+      ATTR_DEFS = [
+        { int: :prefix, ext: 'prefix', default: '' },
+        { int: :match_type, ext: 'match-type', default: '' },
+        { int: :length, ext: 'length', default: {} }
+      ].freeze
 
       # @param [Hash] data Attribute data (RFC8345)
       # @param [String] type Attribute type (keyword of data in RFC8345)
       def initialize(data, type)
         super(ATTR_DEFS, data, type)
+        @match_type = nil unless operative_key?(data, 'match-type')
+        @length = convert_length(data)
+      end
+
+      # @return [Boolean] true if all values are empty
+      def empty?
+        @prefix.empty? && @match_type.to_s.empty? && (@length.nil? || @length.empty?)
+      end
+
+      # Convert to data for RFC8345 format
+      # @return [Hash]
+      def to_data
+        # optional keys are not output if not exists
+        super.compact
+      end
+
+      private
+
+      # @param [Hash] data Attribute data (RFC8345)
+      # @return [MddoBgpPolicyConditionRFLength, nil] Converted attribute data
+      def convert_length(data)
+        key = @attr_table.ext_of(:length)
+        operative_hash_key?(data, key) ? MddoBgpPolicyConditionRFLength.new(data[key], key) : nil
       end
     end
 
@@ -132,7 +163,8 @@ module Netomox
       # @return [MddoBgpPolicyDefaultStatement] Converted attribute data
       def convert_default(data)
         key = @attr_table.ext_of(:default)
-        MddoBgpPolicyDefaultStatement.new(data[key], key)
+        # missing `default` is regarded as empty
+        MddoBgpPolicyDefaultStatement.new(operative_hash_key?(data, key) ? data[key] : {}, key)
       end
 
       # @param [Hash] data Attribute data (RFC8345)
@@ -153,7 +185,8 @@ module Netomox
         'next-hop' => MddoBgpPolicyActionNextHop,
         'local-preference' => MddoBgpPolicyActionLocalPreference,
         'metric' => MddoBgpPolicyActionMetric,
-        'as-path-prepend' => MddoBgpPolicyActionAsPathPrepend
+        'as-path-prepend' => MddoBgpPolicyActionAsPathPrepend,
+        'origin' => MddoBgpPolicyActionOrigin
       }.freeze
 
       # condition keyword and corresponding attribute class

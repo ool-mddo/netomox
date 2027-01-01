@@ -113,6 +113,17 @@ module Netomox
       end
     end
 
+    # sub-data of bgp-policy-action
+    class MddoBgpPolicyActionOrigin < MddoBgpPolicyAction
+      attr_accessor :origin
+
+      ATTR_DEFS = [{ int: :origin, ext: 'origin', default: '' }].freeze
+
+      def initialize(data, type)
+        super(ATTR_DEFS, data, type)
+      end
+    end
+
     # sub-data of bgp-policy-action, community
     class MddoBgpPolicyActionCommunityBody < SubAttributeBase
       # @!attribute [rw] action

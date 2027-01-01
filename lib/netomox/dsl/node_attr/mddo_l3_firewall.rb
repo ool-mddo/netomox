@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'netomox/const'
-require 'netomox/dsl/node_attr/mddo_l3_firewall_cluster_pair'
 require 'netomox/dsl/node_attr/mddo_l3_firewall_zone'
 require 'netomox/dsl/node_attr/mddo_l3_firewall_policy'
 

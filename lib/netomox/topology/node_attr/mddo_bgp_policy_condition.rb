@@ -185,7 +185,8 @@ module Netomox
       # @return [MddoBgpPolicyConditionRFLength] Converted attribute data
       def convert_condition_rf_length(data)
         key = @attr_table.ext_of(:length)
-        MddoBgpPolicyConditionRFLength.new(data[key], key)
+        # missing `length` is regarded as empty
+        MddoBgpPolicyConditionRFLength.new(operative_hash_key?(data, key) ? data[key] : {}, key)
       end
     end
 
