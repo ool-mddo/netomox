@@ -9,7 +9,7 @@ module Netomox
       # action keywords
       #   NOTE: unknown_bgp_action_key -> to test Netomox::Topology::MddoBgpPolicyAction
       KEYWORDS = %i[apply target community next_hop local_preference metric as_path_prepend
-                    unknown_bgp_action_key].freeze
+                    origin unknown_bgp_action_key].freeze
 
       # @param [Hash] action_data
       #   NOTE: action is single key-value hash; like `action = { key => [Integer, String, Hash] }`

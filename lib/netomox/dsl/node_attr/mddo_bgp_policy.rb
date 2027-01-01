@@ -35,19 +35,30 @@ module Netomox
     class MddoBgpPrefix
       # @!attribute [rw] prefix
       #   @return [String]
-      attr_accessor :prefix
+      # @!attribute [rw] match_type (NOTICE: optional)
+      #   @return [String, nil]
+      # @!attribute [rw] length (NOTICE: optional)
+      #   @return [BgpPolicyConditionRFLength, nil]
+      attr_accessor :prefix, :match_type, :length
 
-      # @param [Hash] prefix_data
-      # NOTE: prefix is single key-value hash
-      #   like: `prefix = { 'prefix' => 'x.x.x.x/nn' }`
-      def initialize(prefix_data)
-        @prefix = prefix_data[:prefix]
+      # @param [String] prefix
+      # @param [String, nil] match_type
+      # @param [Hash, nil] length
+      # NOTE: other keys are ignored
+      def initialize(prefix: nil, match_type: nil, length: nil, **)
+        @prefix = prefix
+        @match_type = match_type
+        @length = length && BgpPolicyConditionRFLength.new(**length)
       end
 
       # Convert to RFC8345 topology data
       # @return [Hash]
       def topo_data
-        { 'prefix' => @prefix }
+        {
+          'prefix' => @prefix,
+          'match-type' => @match_type,
+          'length' => @length&.topo_data
+        }.compact
       end
     end
 

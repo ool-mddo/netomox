@@ -1,6 +1,9 @@
 name: Run test and lint
 
-on: push
+# called also by packages.yaml, before publishing the gem
+on:
+  push:
+  workflow_call:
 
 jobs:
   test:

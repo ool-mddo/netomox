@@ -1,0 +1,40 @@
+name: Run contract tests
+
+# Contract tests between netomox and the YANG schema of topolint.
+# This is a separate workflow so that a failure does not block publishing the gem (packages.yaml).
+on:
+  push:
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    # same base image as topolint and netomox-exp
+    container: ruby:3.4.12-slim
+    permissions:
+      contents: read
+    steps:
+      # git: needed before checkout, and by gemspec of netomox (`git ls-files`)
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential git libyang3-tools
+
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          path: netomox
+
+      # NOTE: update `ref` together with the schema of topolint (docs/release.md)
+      - name: checkout topolint
+        uses: actions/checkout@v4
+        with:
+          repository: ool-mddo/topolint
+          ref: v0.2.0-dev
+          path: topolint
+
+      - name: Run contract tests
+        working-directory: topolint
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/netomox"
+          bundle install
+          bundle exec rspec contract

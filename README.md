@@ -37,6 +37,10 @@ $ gem install netomox
 
 -->
 
+## Release
+
+See [docs/release.md](docs/release.md) (Japanese). netomox and topolint share the same release process.
+
 ## How to handle topology data instance
 
 In `vendor` dir, there are some data instances defined/handled with Netomox.
