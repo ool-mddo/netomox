@@ -5,7 +5,11 @@ require 'netomox/topology/attr_base'
 module Netomox
   module Topology
     # base class of action of bgp-policy
-    class MddoBgpPolicyAction < SubAttributeBase; end
+    class MddoBgpPolicyAction < SubAttributeBase
+      # "100" -> 100. Keeps non-numeric strings as they are: e.g. "+10" (relative metric), "igp-cost"
+      # (String#to_i would silently change them into 10 and 0)
+      NUMBER_IF_DIGITS = ->(value) { value.is_a?(String) && !value.match?(/\A\d+\z/) ? value : value.to_i }
+    end
 
     # action: apply
     class MddoBgpPolicyActionApply < MddoBgpPolicyAction
@@ -88,7 +92,8 @@ module Netomox
       attr_accessor :local_preference
 
       # Attribute defs
-      ATTR_DEFS = [{ int: :local_preference, ext: 'local-preference', default: -1, convert: lambda(&:to_i) }].freeze
+      ATTR_DEFS = [{ int: :local_preference, ext: 'local-preference', default: -1,
+                     convert: MddoBgpPolicyAction::NUMBER_IF_DIGITS }].freeze
 
       # @param [Hash] data Attribute data (RFC8345)
       # @param [String] type Attribute type (keyword of data in RFC8345)
@@ -104,7 +109,7 @@ module Netomox
       attr_accessor :metric
 
       # Attribute defs
-      ATTR_DEFS = [{ int: :metric, ext: 'metric', default: -1, convert: lambda(&:to_i) }].freeze
+      ATTR_DEFS = [{ int: :metric, ext: 'metric', default: -1, convert: MddoBgpPolicyAction::NUMBER_IF_DIGITS }].freeze
 
       # @param [Hash] data Attribute data (RFC8345)
       # @param [String] type Attribute type (keyword of data in RFC8345)
@@ -174,14 +179,14 @@ module Netomox
     # sub-data of bgp-policy-action, as-path-prepend
     class MddoBgpPolicyActionAsPathPrependElement < SubAttributeBase
       # @!attribute [rw] asn
-      #   @return [Integer]
+      #   @return [Integer, String]
       # @!attribute [rw] repeat
       #   @return [Integer]
       attr_accessor :asn, :repeat
 
       # Attribute defs
       ATTR_DEFS = [
-        { int: :asn, ext: 'asn', default: -1, convert: lambda(&:to_i) },
+        { int: :asn, ext: 'asn', default: -1, convert: MddoBgpPolicyAction::NUMBER_IF_DIGITS },
         { int: :repeat, ext: 'repeat', default: 1, convert: lambda(&:to_i) }
       ].freeze
 
