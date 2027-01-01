@@ -37,6 +37,12 @@ RFC8345 準拠の JSON をパース・生成し、トポロジの差分検出も
 手書きのドキュメントは `docs/` に置く。
 YARD が自動生成する HTML ドキュメントは `doc/` (gitignore 済み) に出力される。
 
+## リリース
+
+gem の版の付け方と公開・リリースの手順は [docs/release.md](docs/release.md)。topolint と共通の手順なので、
+この手順を維持し、手順や `.github/workflows/packages.yaml` を変えるときは topolint にも同じ変更を入れる。
+開発ブランチの `version.rb` はプレリリース版 (`X.Y.Z.pre1`) にする。
+
 ## ATTR_DEFS ext キーの制約
 
 Topology 層の `ATTR_DEFS` で定義する `ext:` の値は、実際のトポロジ JSON における **JSON キー名と完全一致** しなければならない。
